@@ -3,7 +3,7 @@ import java.util.*;
 public class TaxiBookingApp {
     public static void main(String[] args) {
         Scanner in=new Scanner(System.in);
-        Admin admin=new Admin("Admin");
+        Admin admin=new Admin("USER");
         ArrayList <Passenger> passengers=new ArrayList<>();
         ArrayList <Taxi> taxis=new ArrayList<>();
         ArrayList <Booking> bookings=new ArrayList<>();
@@ -20,8 +20,16 @@ public class TaxiBookingApp {
                 case 1:
                     System.out.println("Enter Passenger Name: ");
                     String name=in.nextLine();
+                    if(name.trim().matches("[a-zA-Z ]+")==false){
+                        System.out.println("Invalid name. Only alphabets and spaces are allowed.");
+                        break;
+                    }
                     System.out.println("Enter Passenger Contact: ");
                     String contact=in.nextLine();
+                    if(contact.matches("\\d{10}")==false){
+                        System.out.println("Invalid contact number. Must be 10 digits.");
+                        break;
+                    }
                     passengers.add(new Passenger(passengerIdCounter++,name,contact));
                     System.out.println("Passenger Registered Successfully.");
                     break;
@@ -43,6 +51,14 @@ public class TaxiBookingApp {
                     System.out.println("Enter Passenger ID: ");
                     int pid=in.nextInt();
                     in.nextLine();
+                    if(pid<1 || pid>=passengerIdCounter){
+                        System.out.println("Invalid Passenger ID.");
+                        break;
+                    }
+                    if(String.valueOf(pid).matches("\\D+")){
+                        System.out.println("Passenger ID must be a number.");
+                        break;
+                    }
                     Passenger selectedPassenger=null;
                     for(Passenger p:passengers){
                         if(p.getId()==pid){
@@ -61,6 +77,10 @@ public class TaxiBookingApp {
                     System.out.println("Choose Taxi Number: ");
                     int fid=in.nextInt();
                     in.nextLine();
+                    if(String.valueOf(fid).matches("\\D+")){
+                        System.out.println("Taxi choice must be a number.");
+                        break;
+                    }
                     System.out.println("Enter Booking Date (YYYY-MM-DD): ");
                     String date=in.nextLine();
                     if(fid<1 || fid>taxis.size()){
@@ -84,8 +104,16 @@ public class TaxiBookingApp {
                 case 5:
                     System.out.println("Enter Source: ");
                     String source=in.nextLine().toLowerCase();
+                    if(source.trim().matches("[a-zA-Z ]+")==false){
+                        System.out.println("Invalid source. Only alphabets and spaces are allowed.");
+                        break;
+                    }
                     System.out.println("Enter Destination: ");
                     String destination=in.nextLine().toLowerCase();
+                    if(destination.trim().matches("[a-zA-Z ]+")==false){
+                        System.out.println("Invalid destination. Only alphabets and spaces are allowed.");
+                        break;
+                    }
                     System.out.println("Taxis from "+source+" to "+destination+":");
                     boolean found=false;
                     for(Taxi taxi:taxis){
